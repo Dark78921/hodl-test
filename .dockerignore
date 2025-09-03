@@ -1,0 +1,22 @@
+# Git files
+.git
+.gitignore
+
+# Documentation
+README.md
+*.md
+
+# Docker files (except Dockerfile)
+docker-compose.yml
+.dockerignore
+
+# Scripts
+run-wallet.sh
+
+# Temporary files
+*.tmp
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
