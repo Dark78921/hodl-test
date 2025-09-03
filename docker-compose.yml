@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  bitcoin-wallet:
+    build: .
+    container_name: bitcoin-signet-wallet
+    stdin_open: true
+    tty: true
+    environment:
+      - TERM=xterm-256color
+      - BUNDLE_PATH=/app/vendor/bundle
