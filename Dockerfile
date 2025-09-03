@@ -1,20 +1,30 @@
-FROM ruby:3.2-slim
+# Dockerfile
+FROM ruby:3.3.8-slim
 
-# Build deps for native gems + OpenSSL headers
-RUN apt-get update && apt-get install -y --no-install-recommends \
-    build-essential git curl ca-certificates pkg-config \
-    libssl-dev libffi-dev \
- && rm -rf /var/lib/apt/lists/*
+# Install system dependencies and build tools
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    pkg-config \
+    libssl-dev \
+    libffi-dev \
+    bash \
+    && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
 
-# Install gems first for layer caching
+# Copy dependency files first for better caching
 COPY Gemfile* ./
-RUN bundle config set --local path 'vendor/bundle' \
- && bundle install
+RUN bundle install
 
-# App code
-COPY . .
-RUN chmod +x bitcoin_wallet.rb
+# Copy the wallet application
+COPY wallet.rb ./
 
-CMD ["bundle", "exec", "ruby", "bitcoin_wallet.rb"]
+# Create data directory for wallet persistence
+RUN mkdir -p /app/data
+
+# Set proper permissions
+RUN chmod +x wallet.rb
+
+# Use bash for better interactive support
+ENTRYPOINT ["bash", "-c", "ruby wallet.rb \"$@\"", "--"]
+CMD []

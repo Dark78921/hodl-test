@@ -3,9 +3,12 @@ version: '3.8'
 services:
   bitcoin-wallet:
     build: .
-    container_name: bitcoin-signet-wallet
+    container_name: bitcoin-wallet
+    volumes:
+      - ./data:/app/data
+      - ./wallet.rb:/app/wallet.rb:ro
     stdin_open: true
     tty: true
     environment:
       - TERM=xterm-256color
-      - BUNDLE_PATH=/app/vendor/bundle
+    command: ruby wallet.rb

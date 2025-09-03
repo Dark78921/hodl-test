@@ -1,4 +1,7 @@
-source 'https://rubygems.org'
+# Gemfile
+source "https://rubygems.org"
 
-gem 'httparty'
-gem 'secp256k1'   # real libsecp256k1-backed ECDSA
+ruby ">= 3.3.8"
+
+# Bitcoin library (Signet supported; v1.9.x current as of Aug 2025)
+gem "bitcoinrb", "~> 1.9", require: "bitcoin"
